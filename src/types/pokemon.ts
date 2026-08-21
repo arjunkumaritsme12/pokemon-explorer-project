@@ -41,9 +41,10 @@ export interface PokemonDetail {
   moves: PokemonMove[];
   sprites: {
     front_default: string | null;
+    front_shiny: string | null;
     other: {
-      'official-artwork': { front_default: string | null };
-      home?: { front_default: string | null };
+      'official-artwork': { front_default: string | null; front_shiny: string | null };
+      home?: { front_default: string | null; front_shiny: string | null };
     };
   };
 }

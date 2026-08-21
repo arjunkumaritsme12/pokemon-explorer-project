@@ -1,26 +1,12 @@
-import { useEffect, useState } from 'react';
-import { getPokemonDetail } from '../lib/detailCache';
-import type { PokemonDetail } from '../types/pokemon';
+import { useQuery } from '@tanstack/react-query';
+import { fetchPokemonDetail } from '../services/pokemonApi';
 
 export function usePokemonCardData(name: string) {
-  const [detail, setDetail] = useState<PokemonDetail | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    setDetail(null);
-    setFailed(false);
-    getPokemonDetail(name)
-      .then((d) => {
-        if (!cancelled) setDetail(d);
-      })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [name]);
+  const { data: detail, isError: failed } = useQuery({
+    queryKey: ['pokemon-detail', name],
+    queryFn: () => fetchPokemonDetail(name),
+    staleTime: 1000 * 60 * 60, // Cache heavily
+  });
 
   return { detail, failed };
 }

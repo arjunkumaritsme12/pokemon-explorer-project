@@ -1,4 +1,4 @@
-import type { SortKey } from '../hooks/usePokemonExplorer';
+import type { SortKey } from '../hooks/usePokemonExplorer.types';
 
 interface Props {
   value: SortKey;

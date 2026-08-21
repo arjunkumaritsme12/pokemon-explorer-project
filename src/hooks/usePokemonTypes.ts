@@ -1,22 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { fetchTypeList } from '../services/pokemonApi';
 
 export function usePokemonTypes() {
-  const [types, setTypes] = useState<string[]>([]);
+  const { data: types } = useQuery({
+    queryKey: ['pokemon-types'],
+    queryFn: fetchTypeList,
+    staleTime: 1000 * 60 * 60 * 24, // Cache for 24h
+  });
 
-  useEffect(() => {
-    let cancelled = false;
-    fetchTypeList()
-      .then((list) => {
-        if (!cancelled) setTypes(list);
-      })
-      .catch(() => {
-        // Filter degrades to "All types" only — not critical to the page.
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return types;
+  return types ?? [];
 }

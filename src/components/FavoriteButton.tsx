@@ -1,4 +1,5 @@
 import { Heart } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 interface Props {
   active: boolean;
@@ -8,23 +9,23 @@ interface Props {
 
 export function FavoriteButton({ active, onToggle, className = '' }: Props) {
   return (
-    <button
+    <motion.button
       type="button"
-      onClick={(e) => {
+      onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         e.stopPropagation();
         onToggle();
       }}
-      aria-pressed={active}
+      whileTap={{ scale: 0.8 }}
+      whileHover={{ scale: 1.1 }}
+      className={`transition-colors ${className}`}
       aria-label={active ? 'Remove from favorites' : 'Add to favorites'}
-      className={`grid size-8 place-items-center rounded-full bg-black/10 backdrop-blur-sm transition hover:scale-110 active:scale-95 ${className}`}
     >
       <Heart
-        size={16}
-        strokeWidth={2.5}
-        fill={active ? 'var(--color-crimson)' : 'none'}
-        color={active ? 'var(--color-crimson)' : 'currentColor'}
+        size={20}
+        strokeWidth={active ? 2.5 : 2}
+        className={active ? 'fill-[color:var(--color-crimson)] text-[color:var(--color-crimson)]' : ''}
       />
-    </button>
+    </motion.button>
   );
 }

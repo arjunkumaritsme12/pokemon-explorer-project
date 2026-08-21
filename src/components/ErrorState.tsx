@@ -1,4 +1,4 @@
-import { RefreshCcw, WifiOff, ZapOff } from 'lucide-react';
+import { RefreshCcw } from 'lucide-react';
 
 interface Props {
   kind: 'network' | 'not-found' | 'unknown' | null;
@@ -26,11 +26,23 @@ const COPY: Record<string, { title: string; body: string; icon: 'wifi' | 'zap' }
 
 export function ErrorState({ kind, onRetry, query }: Props) {
   const copy = COPY[kind ?? 'unknown'];
-  const Icon = copy.icon === 'wifi' ? WifiOff : ZapOff;
   return (
     <div className="rise-in flex flex-col items-center gap-3 rounded-2xl bg-[color:var(--color-screen)] px-6 py-14 text-center">
-      <div className="grid size-14 place-items-center rounded-full bg-[color:var(--color-crimson)]/15">
-        <Icon size={24} color="var(--color-crimson)" strokeWidth={2} />
+      <div className="grid size-16 place-items-center rounded-full bg-[color:var(--color-crimson)]/15">
+        {copy.icon === 'wifi' ? (
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-[color:var(--color-crimson)] opacity-80">
+            <path d="M2 12h20M12 2v20M4.93 4.93l14.14 14.14M4.93 19.07 19.07 4.93" opacity="0.3" />
+            <path d="m19 5-7 7-7-7" />
+            <circle cx="12" cy="19" r="2" />
+          </svg>
+        ) : (
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-[color:var(--color-crimson)] opacity-80">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+            <path d="M7 8h2m4 0h4m-8 4h1m4 0h3" strokeDasharray="2 3" />
+          </svg>
+        )}
       </div>
       <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[color:var(--color-ink)]">
         {copy.title}
