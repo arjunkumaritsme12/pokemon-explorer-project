@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-shell: #1b1f3b;
+  --color-shell-2: #262b52;
+  --color-shell-3: #333a6b;
+  --color-screen: #f5f1e6;
+  --color-screen-dim: #eae4d3;
+  --color-screen-line: #d9d0b8;
+  --color-ink: #1b1f3b;
+  --color-ink-soft: #55597e;
+  --color-amber: #f2a93b;
+  --color-amber-ink: #4a2400;
+  --color-teal: #3fbfb0;
+  --color-crimson: #e8543e;
+  --color-cream: #f5f1e6;
+  --color-muted: #9aa0c3;
+}
+
+:root[data-theme='light'] {
+  --color-shell: #eae4d3;
+  --color-shell-2: #f5f1e6;
+  --color-shell-3: #ffffff;
+  --color-screen: #1b1f3b;
+  --color-screen-dim: #262b52;
+  --color-screen-line: #333a6b;
+  --color-ink: #f5f1e6;
+  --color-ink-soft: #b9bde0;
+  --color-cream: #1b1f3b;
+  --color-muted: #55597e;
+}
+
+html {
+  color-scheme: dark;
+}
+:root[data-theme='light'] html,
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-shell);
+  color: var(--color-cream);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-amber-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes scan-sweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+.scan-sweep {
+  animation: scan-sweep 3.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-screen-dim) 0px,
+    var(--color-screen-line) 40px,
+    var(--color-screen-dim) 80px
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in {
+  animation: rise-in 0.35s ease both;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.pop-in {
+  animation: pop-in 0.22s ease both;
+}
+
+.led-segment {
+  clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 100%, 3px 100%);
+}
