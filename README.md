@@ -1,23 +1,24 @@
-# Pokedex — Pokemon Explorer
+# Pokedex — Pokemon Explorer v2
 
-A production-feeling Pokemon browser built for the Pipeline AI frontend assignment. Browse, search, filter, and dig into detailed stats for every Pokemon from the [PokeAPI](https://pokeapi.co/), wrapped in a UI styled after a physical Pokedex device — a dark "shell" chrome with warm ivory "screen" cards, segmented LED-style stat bars, and type-accurate color coding.
+A production-feeling Pokemon browser built for the Pipeline AI frontend assignment. Browse, search, filter, and dig into detailed stats for every Pokemon from the [PokeAPI](https://pokeapi.co/). 
+
+In the v2 upgrade, we've completely overhauled the generic UI to deliver a handcrafted, premium physical Pokedex experience. This includes interactive 3D physics, a responsive 3D mesh artwork viewer, holographic card foils, and a robust data layer powered by TanStack Query.
 
 ## Features
 
-- **Card-based homepage** — every card shows artwork, dex number, name, and type badges, with a colored top edge and hover lift matching the Pokemon's primary type
-- **Search by name** with a debounced input and a clear "Pokemon not found" state
-- **Type filter** across all 18 types, each with its own accent color
-- **Sort** by dex number or name
-- **Load More pagination** (also works while a type filter is active)
-- **Detail view** as its own route (`/pokemon/:name`) — large artwork, height, weight, abilities, base stats as segmented meters, and a move list
-- **Loading states** — shimmering skeleton cards, not a bare "Loading…" text
-- **Error handling** — distinct states for network failures, unknown Pokemon, and unexpected API errors, each with a Retry button where it makes sense
-- **Empty states** for filters/searches with no results
-- **Favorites** — heart any Pokemon, persisted in `localStorage`
-- **Dark / Light mode** toggle
-- **URL-based state** — search text, type filter, and the selected Pokemon are all reflected in the URL, so results are shareable and back/forward just works
-- **Keyboard accessibility** — visible focus rings throughout, Escape closes the detail view, everything is reachable by Tab
-- **Fully responsive** — tested down to a 375px mobile viewport
+- **Asymmetric Card-based homepage** — every card shows artwork, dex number, name, and type badges. Legendary and rare Pokémon break the uniform grid with an asymmetric featured layout.
+- **Real 3D & Motion** — Hover over any Pokemon card to experience a mouse-tracking 3D parallax tilt effect (`framer-motion`). Page transitions and grid entrances are fully animated.
+- **3D Pokemon Viewer** — The detail view (`/pokemon/:name`) replaces standard images with a fully 3D `<Canvas>` environment (`@react-three/fiber`) that features ambient lighting, particles, and a spinning Pokemon artwork mesh.
+- **Pokemon Cries & Shiny Toggle** — Play the original game cry for each Pokémon, and seamlessly toggle between standard and shiny artwork variants.
+- **Search by name** with a debounced input and clear, custom line-art empty states.
+- **Type filter** across all 18 types, each with its own accent color.
+- **Load More pagination** (also works while a type filter is active).
+- **Detail view** — large artwork, height, weight, abilities, base stats as segmented meters, and a move list.
+- **Robust Caching** — **TanStack Query** (React Query) handles infinite scrolling, request deduplication, and instantaneous caching across the app.
+- **Error handling** — distinct states for network failures, unknown Pokemon, and unexpected API errors, featuring custom SVG illustrations.
+- **Favorites** — heart any Pokemon with interactive spring physics, persisted in `localStorage`.
+- **Dark / Light mode** toggle.
+- **URL-based state** — search text, type filter, and the selected Pokemon are all reflected in the URL, making results shareable.
 
 ## Tech Stack
 
@@ -25,7 +26,9 @@ A production-feeling Pokemon browser built for the Pipeline AI frontend assignme
 - Vite 8
 - Tailwind CSS v4 (`@tailwindcss/vite`)
 - React Router v7
-- Lucide React (icons)
+- TanStack Query (React Query)
+- Framer Motion (animations & physics)
+- React Three Fiber & Drei (3D viewer)
 
 ## API Used
 
@@ -35,6 +38,7 @@ A production-feeling Pokemon browser built for the Pipeline AI frontend assignme
 - `GET /pokemon/{name|id}` — full detail (stats, types, abilities, moves, sprites)
 - `GET /type` — list of all types, for the filter dropdown
 - `GET /type/{type}` — members of a given type
+- Cries are fetched directly from the PokeAPI cries github repository.
 
 Pokemon artwork is pulled from PokeAPI's official sprite repository (`raw.githubusercontent.com/PokeAPI/sprites`).
 
@@ -63,21 +67,15 @@ npm run preview
 
 ```
 src/
-├── components/       # Reusable presentational components (card, grid, badges, states, etc.)
-├── hooks/            # usePokemonExplorer (list/search/filter/sort), useFavorites, useTheme, useDebounce
-├── lib/               # Type→color map, formatting helpers, shared detail-fetch cache
-├── pages/             # HomePage, PokemonDetailPage
-├── services/          # pokemonApi.ts — all PokeAPI calls in one place
-├── types/             # Shared TypeScript types for API shapes
-├── App.tsx
-└── main.tsx
+├── components/       # Reusable presentational components (3D viewer, card, grid, badges, states, etc.)
+├── hooks/            # usePokemonExplorer (infinite query), usePokemonCardData (query), useFavorites, useTheme
+├── lib/              # Type→color map, formatting helpers
+├── pages/            # HomePage, PokemonDetailPage
+├── services/         # pokemonApi.ts — all PokeAPI calls in one place
+├── types/            # Shared TypeScript types for API shapes
+├── App.tsx           # AnimatePresence and Routes wrapper
+└── main.tsx          # QueryClientProvider setup
 ```
-
-## Challenges Faced
-
-- **Type data isn't in the list endpoint.** PokeAPI's `/pokemon` listing only returns name and URL — no type info — but each card needs to show type badges and use type-based styling. Rather than pre-fetching every visible Pokemon's detail up front (which would block the whole grid on one slow request), each card independently fetches and caches its own detail, so cards render their skeleton first and "pop in" as their data resolves.
-- **Filtering by type returns every member of that type in one response**, unlike the paginated `/pokemon` listing. To keep the "Load More" pattern consistent across both browse and filtered modes, type-filtered results are paginated client-side over the full member list instead of re-fetching from the API each time.
-- **Designing away from the generic "AI-app" look.** Settled on a Pokedex-device metaphor (chrome shell + screen cards + segmented LED stat meters) instead of a default dark-mode-plus-one-accent theme, to give the app its own identity while still leaning on the source material.
 
 ## Future Improvements
 
